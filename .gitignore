@@ -1,0 +1,36 @@
+# Datasets and checkpoints
+data/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.zip
+*.h5
+*.npy
+*.npz
+*.off
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

@@ -1,0 +1,9 @@
+# Pin these to the versions used on Kaggle. Get them from a notebook cell:
+#   !pip freeze | grep -E "torch|numpy|matplotlib|trimesh|scikit-learn|tqdm|pandas"
+torch
+numpy
+matplotlib
+trimesh
+scikit-learn
+tqdm
+pandas
