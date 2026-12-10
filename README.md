@@ -23,19 +23,21 @@ All experiments were run on Kaggle Notebooks with the following configuration.
 
 | Component | Version |
 | :--- | :--- |
-| GPU | TODO |
-| PyTorch / CUDA | TODO |
-| Python | TODO |
+| GPU | NVIDIA Tesla T4 (16 GB) |
+| PyTorch / CUDA | 2.11.0+cu130 / 13.0 |
+| Python | 3.13.16 |
 
 ## Reproduction
 
-The notebook is available on Kaggle at TODO. To reproduce the results, attach the ModelNet40 dataset (TODO) to the notebook, enable the GPU accelerator, and run all cells. All experiments use a fixed random seed of TODO.
+The notebook in `notebooks/` was run on Kaggle and is saved with its outputs. To reproduce the results, upload it to Kaggle, enable the GPU accelerator and internet access, and run all cells. The notebook downloads ModelNet40 automatically in the preprocessed HDF5 format used by the official PointNet repository (2048 points per shape), from a [Hugging Face mirror](https://huggingface.co/datasets/zhangtao-whu/point_cloud_datasets). If a copy of the same files is already attached under `/kaggle/input`, that copy is used instead. Training uses a fixed random seed of 0 (with deterministic cuDNN), and the robustness evaluations use seeds 1 to 3.
 
 ## Results
 
 | Metric (ModelNet40) | Paper | Replication |
 | :--- | :---: | :---: |
-| Overall accuracy | 89.2% | TODO |
-| Mean class accuracy | 86.2% | TODO |
+| Overall accuracy | 89.2% | 88.33% |
+| Mean class accuracy | 86.2% | 86.02% |
 
-Trained model checkpoints are not included in this repository due to their size. They can be downloaded from TODO.
+The replication values are the test accuracies after the final epoch (250) of the full model. Per-variant T-Net ablation, permutation, rotation, and point dropout results are listed in [`results/results_tables.md`](results/results_tables.md), with the corresponding plots in `results/`.
+
+Trained model checkpoints are not included in this repository due to their size.

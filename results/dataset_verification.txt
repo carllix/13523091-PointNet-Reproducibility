@@ -1,0 +1,28 @@
+Archive (Stanford, Wayback 2020-09-17): https://web.archive.org/web/20200917100927id_/https://shapenet.cs.stanford.edu/media/modelnet40_ply_hdf5_2048.zip
+Mirror  (Hugging Face):                 https://huggingface.co/datasets/zhangtao-whu/point_cloud_datasets/resolve/main/pcm/modelnet40_ply_hdf5_2048.zip
+Zip size: archive 435,212,151 bytes, mirror 435,337,105 bytes
+Data files: archive 17, mirror 17
+Extra __MACOSX entries in mirror: 18
+Files missing from mirror: none
+Files only in mirror:      none
+
+file                                                          size     crc32  crc  prefix-sha256
+modelnet40_ply_hdf5_2048/ply_data_test0.h5              70,992,141  ad1049ec  OK   OK (256KB) 0ea2a1e1e655
+modelnet40_ply_hdf5_2048/ply_data_test1.h5              14,356,248  fbff2b32  OK   OK (256KB) 7259b1eac1f9
+modelnet40_ply_hdf5_2048/ply_data_test_0_id2file.json       53,583  28f4bb01  OK   OK (full) a821815a14bd
+modelnet40_ply_hdf5_2048/ply_data_test_1_id2file.json       11,135  d0477392  OK   OK (full) 74fb14133606
+modelnet40_ply_hdf5_2048/ply_data_train0.h5             73,523,284  54bcacd8  OK   OK (256KB) a63a2159a067
+modelnet40_ply_hdf5_2048/ply_data_train1.h5             73,196,621  6dd91276  OK   OK (256KB) a7d9595377b9
+modelnet40_ply_hdf5_2048/ply_data_train2.h5             72,245,751  817c0bc0  OK   OK (256KB) 26cfb49bdf1d
+modelnet40_ply_hdf5_2048/ply_data_train3.h5             72,932,856  05b124d3  OK   OK (256KB) 664b59639801
+modelnet40_ply_hdf5_2048/ply_data_train4.h5             58,634,835  61561acc  OK   OK (256KB) f18e38265987
+modelnet40_ply_hdf5_2048/ply_data_train_0_id2file.json      52,945  4d9c1b2a  OK   OK (full) da70e19eef29
+modelnet40_ply_hdf5_2048/ply_data_train_1_id2file.json      52,515  2fb98a08  OK   OK (full) 9ffbdd010eb0
+modelnet40_ply_hdf5_2048/ply_data_train_2_id2file.json      52,667  43152ba1  OK   OK (full) e309fcbaf839
+modelnet40_ply_hdf5_2048/ply_data_train_3_id2file.json      52,383  3f455714  OK   OK (full) 188e8332665e
+modelnet40_ply_hdf5_2048/ply_data_train_4_id2file.json      42,383  7ec3464e  OK   OK (full) 58a2a50c2dbf
+modelnet40_ply_hdf5_2048/shape_names.txt                       275  97d5c81f  OK   OK (full) 7cf9a7b0d1f3
+modelnet40_ply_hdf5_2048/test_files.txt                         96  0beabd55  OK   OK (full) 06fd019bbe64
+modelnet40_ply_hdf5_2048/train_files.txt                       245  53ed3250  OK   OK (full) 7a4ed89e2eea
+
+RESULT: data files are identical

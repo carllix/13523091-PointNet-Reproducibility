@@ -1,9 +1,6 @@
-# Pin these to the versions used on Kaggle. Get them from a notebook cell:
-#   !pip freeze | grep -E "torch|numpy|matplotlib|trimesh|scikit-learn|tqdm|pandas"
-torch
-numpy
-matplotlib
-trimesh
-scikit-learn
-tqdm
-pandas
+# Kaggle: torch 2.11.0+cu130
+# pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.11.0
+numpy==2.1.3
+h5py==3.14.0
+matplotlib==3.10.0
