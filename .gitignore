@@ -34,3 +34,4 @@ venv/
 *.out
 *.synctex.gz
 *.toc
+report/main.pdf
