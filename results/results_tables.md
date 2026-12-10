@@ -1,6 +1,6 @@
 # Result Tables
 
-All numbers are copied from the saved outputs of `notebooks/13523091-notebook-pointnet.ipynb` (Kaggle, Tesla T4). ModelNet40 test set, 2468 shapes, 1024 points per shape. Training seed 0; evaluation seeds 1 (permutation), 2 (SO(3)), 3 (dropout).
+All numbers are copied from the saved outputs of `notebooks/13523091-notebook.ipynb` (Kaggle, Tesla T4). ModelNet40 test set, 2468 shapes, 1024 points per shape. Training seed 0; evaluation seeds 1 (permutation), 2 (SO(3)), 3 (dropout).
 
 ## T-Net ablation (paper Table 5) and main result
 
@@ -8,21 +8,21 @@ All numbers are copied from the saved outputs of `notebooks/13523091-notebook-po
 
 | Variant | Input T-Net | Feature T-Net | Orth. reg. | Paper OA | Ours OA (final) | Ours OA (best) | Ours mCA (final) | s/epoch | Peak VRAM (MB) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| none | | | | 87.1 | 87.07 | 87.60 | 84.15 | 10.0 | 622 |
-| input3 | ✓ | | | 87.9 | 88.29 | 88.90 | 85.38 | 14.2 | 942 |
-| feat64 | | ✓ | | 86.9 | 86.35 | 87.12 | 83.62 | 14.5 | 975 |
-| feat64_reg | | ✓ | 1e-3 | 87.4 | 86.22 | 86.87 | 83.48 | 14.6 | 996 |
-| full | ✓ | ✓ | 1e-3 | 89.2 | 88.33 | 88.82 | 86.02 | 20.9 | 1330 |
+| none | | | | 87.1 | 86.26 | 86.75 | 83.29 | 7.5 | 622 |
+| input3 | ✓ | | | 87.9 | 88.29 | 88.74 | 85.82 | 13.9 | 942 |
+| feat64 | | ✓ | | 86.9 | 85.45 | 86.67 | 82.45 | 14.2 | 975 |
+| feat64_reg | | ✓ | 1e-3 | 87.4 | 85.45 | 86.30 | 82.70 | 14.3 | 996 |
+| full | ✓ | ✓ | 1e-3 | 89.2 | 86.75 | 87.28 | 83.81 | 20.8 | 1330 |
 
-Paper mCA for the full model is 86.2 (Table 1).
+Paper mCA for the full model is 86.2 (Table 1). The orthogonal regularization is averaged over the batch, like the classification loss; the official TensorFlow code uses `tf.nn.l2_loss` (half the sum of squares over the whole batch), which makes its effective weight about 16 times larger.
 
 ## Permutation invariance (full model)
 
 | Check | Value |
 | :--- | :--- |
 | Max \|logit difference\| after shuffling the 1024 points (64 test shapes) | 0.0 |
-| Test OA, original order | 88.33% |
-| Test OA, each shape randomly shuffled | 88.33% |
+| Test OA, original order | 86.75% |
+| Test OA, each shape randomly shuffled | 86.75% |
 
 ## Rotation robustness (test OA, %)
 
@@ -30,8 +30,8 @@ Models were trained with random Y-axis rotation augmentation only.
 
 | Model | 0° | 30° | 60° | 90° | 120° | 150° | 180° | Random SO(3) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| no T-Net (`none`) | 87.1 | 87.2 | 87.4 | 87.7 | 87.5 | 87.4 | 87.5 | 10.9 |
-| with T-Net (`full`) | 88.3 | 87.8 | 88.2 | 88.4 | 88.1 | 88.2 | 88.2 | 10.0 |
+| no T-Net (`none`) | 86.3 | 86.2 | 86.3 | 86.0 | 86.6 | 86.3 | 86.1 | 10.7 |
+| with T-Net (`full`) | 86.8 | 86.8 | 87.1 | 86.8 | 86.8 | 87.0 | 86.7 | 10.5 |
 
 ## Point dropout (test OA, %)
 
@@ -39,8 +39,8 @@ Points are subsampled at test time without replacement; models were trained on 1
 
 | Model | 1024 | 512 | 256 | 128 | 64 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| no T-Net (`none`) | 87.1 | 83.2 | 72.4 | 53.6 | 31.0 |
-| with T-Net (`full`) | 88.3 | 85.8 | 76.0 | 59.0 | 34.2 |
+| no T-Net (`none`) | 86.3 | 83.7 | 73.6 | 54.9 | 30.4 |
+| with T-Net (`full`) | 86.8 | 84.0 | 72.6 | 53.9 | 30.3 |
 
 ## Figures
 

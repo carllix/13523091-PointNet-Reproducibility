@@ -35,8 +35,8 @@ The notebook in `notebooks/` was run on Kaggle and is saved with its outputs. To
 
 | Metric (ModelNet40) | Paper | Replication |
 | :--- | :---: | :---: |
-| Overall accuracy | 89.2% | 88.33% |
-| Mean class accuracy | 86.2% | 86.02% |
+| Overall accuracy | 89.2% | 86.75% |
+| Mean class accuracy | 86.2% | 83.81% |
 
 The replication values are the test accuracies after the final epoch (250) of the full model. Per-variant T-Net ablation, permutation, rotation, and point dropout results are listed in [`results/results_tables.md`](results/results_tables.md), with the corresponding plots in `results/`.
 

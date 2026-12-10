@@ -1,138 +1,159 @@
+python 3.13.16 | numpy 2.1.3 | h5py 3.14.0 | matplotlib 3.10.0 | torch 2.11.0+cu130
+
 torch 2.11.0+cu130 | cuda 13.0 | cuda
 Tesla T4
 saving to /kaggle/working
+
+/tmp/modelnet40.zip 100%[===================>] 415.17M  66.1MB/s    in 6.3s    
+['ply_data_test0.h5', 'ply_data_test1.h5', 'ply_data_test_0_id2file.json', 'ply_data_test_1_id2file.json', 'ply_data_train0.h5', 'ply_data_train1.h5', 'ply_data_train2.h5', 'ply_data_train3.h5', 'ply_data_train4.h5', 'ply_data_train_0_id2file.json', 'ply_data_train_1_id2file.json', 'ply_data_train_2_id2file.json', 'ply_data_train_3_id2file.json', 'ply_data_train_4_id2file.json', 'shape_names.txt', 'test_files.txt', 'train_files.txt']
 
 (9840, 2048, 3) (2468, 2048, 3) 40
 
 3.480049 M params
 
-[none] ep   0  loss 1.718  train 0.529  test OA 0.6491  mCA 0.5778  15.4s
-[none] ep  10  loss 0.607  train 0.803  test OA 0.7929  mCA 0.7421  10.0s
-[none] ep  20  loss 0.474  train 0.842  test OA 0.8391  mCA 0.7967  9.9s
-[none] ep  30  loss 0.397  train 0.866  test OA 0.8387  mCA 0.7920  10.0s
-[none] ep  40  loss 0.339  train 0.886  test OA 0.8493  mCA 0.8196  10.0s
-[none] ep  50  loss 0.290  train 0.903  test OA 0.8574  mCA 0.8159  9.9s
-[none] ep  60  loss 0.269  train 0.907  test OA 0.8606  mCA 0.8249  10.0s
-[none] ep  70  loss 0.236  train 0.916  test OA 0.8679  mCA 0.8412  9.9s
-[none] ep  80  loss 0.212  train 0.924  test OA 0.8720  mCA 0.8412  10.0s
-[none] ep  90  loss 0.193  train 0.929  test OA 0.8566  mCA 0.8377  9.9s
-[none] ep 100  loss 0.191  train 0.930  test OA 0.8626  mCA 0.8317  9.8s
-[none] ep 110  loss 0.169  train 0.939  test OA 0.8630  mCA 0.8386  9.9s
-[none] ep 120  loss 0.171  train 0.938  test OA 0.8630  mCA 0.8272  9.9s
-[none] ep 130  loss 0.145  train 0.946  test OA 0.8699  mCA 0.8371  9.9s
-[none] ep 140  loss 0.149  train 0.943  test OA 0.8687  mCA 0.8442  10.1s
-[none] ep 150  loss 0.132  train 0.952  test OA 0.8716  mCA 0.8397  10.0s
-[none] ep 160  loss 0.130  train 0.953  test OA 0.8703  mCA 0.8437  10.0s
-[none] ep 170  loss 0.127  train 0.955  test OA 0.8724  mCA 0.8405  10.1s
-[none] ep 180  loss 0.124  train 0.953  test OA 0.8699  mCA 0.8432  9.8s
-[none] ep 190  loss 0.119  train 0.958  test OA 0.8687  mCA 0.8394  10.1s
-[none] ep 200  loss 0.119  train 0.956  test OA 0.8707  mCA 0.8417  10.0s
-[none] ep 210  loss 0.119  train 0.954  test OA 0.8716  mCA 0.8405  9.8s
-[none] ep 220  loss 0.110  train 0.959  test OA 0.8703  mCA 0.8394  9.8s
-[none] ep 230  loss 0.114  train 0.957  test OA 0.8695  mCA 0.8448  10.0s
-[none] ep 240  loss 0.114  train 0.960  test OA 0.8691  mCA 0.8416  9.8s
-[none] ep 249  loss 0.111  train 0.959  test OA 0.8707  mCA 0.8415  10.1s
-[input3] ep   0  loss 1.732  train 0.522  test OA 0.6139  mCA 0.5281  14.2s
-[input3] ep  10  loss 0.575  train 0.818  test OA 0.8100  mCA 0.7548  14.2s
-[input3] ep  20  loss 0.444  train 0.855  test OA 0.8614  mCA 0.8217  14.1s
-[input3] ep  30  loss 0.359  train 0.881  test OA 0.8468  mCA 0.7921  14.1s
-[input3] ep  40  loss 0.324  train 0.889  test OA 0.8635  mCA 0.8242  14.1s
-[input3] ep  50  loss 0.260  train 0.909  test OA 0.8732  mCA 0.8360  14.2s
-[input3] ep  60  loss 0.232  train 0.919  test OA 0.8614  mCA 0.8352  14.2s
-[input3] ep  70  loss 0.202  train 0.929  test OA 0.8598  mCA 0.8409  14.2s
-[input3] ep  80  loss 0.176  train 0.938  test OA 0.8562  mCA 0.8232  14.2s
-[input3] ep  90  loss 0.163  train 0.939  test OA 0.8606  mCA 0.8327  14.2s
-[input3] ep 100  loss 0.149  train 0.947  test OA 0.8793  mCA 0.8430  14.2s
-[input3] ep 110  loss 0.140  train 0.950  test OA 0.8821  mCA 0.8516  14.2s
-[input3] ep 120  loss 0.127  train 0.954  test OA 0.8833  mCA 0.8549  14.2s
-[input3] ep 130  loss 0.115  train 0.958  test OA 0.8760  mCA 0.8511  14.2s
-[input3] ep 140  loss 0.107  train 0.960  test OA 0.8736  mCA 0.8446  14.2s
-[input3] ep 150  loss 0.104  train 0.961  test OA 0.8825  mCA 0.8583  14.2s
-[input3] ep 160  loss 0.095  train 0.964  test OA 0.8886  mCA 0.8647  14.2s
-[input3] ep 170  loss 0.095  train 0.963  test OA 0.8825  mCA 0.8544  14.2s
-[input3] ep 180  loss 0.093  train 0.967  test OA 0.8833  mCA 0.8584  14.2s
-[input3] ep 190  loss 0.084  train 0.969  test OA 0.8870  mCA 0.8632  14.2s
-[input3] ep 200  loss 0.088  train 0.968  test OA 0.8861  mCA 0.8601  14.2s
-[input3] ep 210  loss 0.083  train 0.969  test OA 0.8849  mCA 0.8601  14.2s
-[input3] ep 220  loss 0.081  train 0.970  test OA 0.8870  mCA 0.8626  14.2s
-[input3] ep 230  loss 0.085  train 0.969  test OA 0.8821  mCA 0.8556  14.2s
-[input3] ep 240  loss 0.081  train 0.969  test OA 0.8849  mCA 0.8571  14.2s
-[input3] ep 249  loss 0.078  train 0.971  test OA 0.8829  mCA 0.8538  14.2s
-[feat64] ep   0  loss 1.939  train 0.469  test OA 0.6293  mCA 0.5397  14.5s
-[feat64] ep  10  loss 0.649  train 0.798  test OA 0.7792  mCA 0.7142  14.4s
-[feat64] ep  20  loss 0.495  train 0.843  test OA 0.8379  mCA 0.7957  14.5s
-[feat64] ep  30  loss 0.400  train 0.867  test OA 0.8318  mCA 0.7869  14.6s
-[feat64] ep  40  loss 0.329  train 0.890  test OA 0.8404  mCA 0.8162  14.5s
-[feat64] ep  50  loss 0.265  train 0.911  test OA 0.8598  mCA 0.8176  14.6s
-[feat64] ep  60  loss 0.238  train 0.916  test OA 0.8400  mCA 0.7953  14.5s
-[feat64] ep  70  loss 0.199  train 0.932  test OA 0.8566  mCA 0.8348  14.5s
-[feat64] ep  80  loss 0.170  train 0.938  test OA 0.8513  mCA 0.8227  14.6s
-[feat64] ep  90  loss 0.146  train 0.947  test OA 0.8513  mCA 0.8238  14.5s
-[feat64] ep 100  loss 0.142  train 0.947  test OA 0.8533  mCA 0.8216  14.5s
-[feat64] ep 110  loss 0.110  train 0.957  test OA 0.8635  mCA 0.8358  14.5s
-[feat64] ep 120  loss 0.110  train 0.960  test OA 0.8630  mCA 0.8302  14.6s
-[feat64] ep 130  loss 0.086  train 0.967  test OA 0.8651  mCA 0.8410  14.5s
-[feat64] ep 140  loss 0.090  train 0.964  test OA 0.8639  mCA 0.8416  14.5s
-[feat64] ep 150  loss 0.076  train 0.972  test OA 0.8610  mCA 0.8349  14.5s
-[feat64] ep 160  loss 0.072  train 0.972  test OA 0.8578  mCA 0.8298  14.5s
-[feat64] ep 170  loss 0.068  train 0.974  test OA 0.8602  mCA 0.8356  14.5s
-[feat64] ep 180  loss 0.064  train 0.976  test OA 0.8626  mCA 0.8397  14.6s
-[feat64] ep 190  loss 0.064  train 0.975  test OA 0.8671  mCA 0.8319  14.5s
-[feat64] ep 200  loss 0.060  train 0.977  test OA 0.8655  mCA 0.8393  14.5s
-[feat64] ep 210  loss 0.058  train 0.978  test OA 0.8635  mCA 0.8363  14.6s
-[feat64] ep 220  loss 0.062  train 0.975  test OA 0.8643  mCA 0.8398  14.6s
-[feat64] ep 230  loss 0.055  train 0.978  test OA 0.8635  mCA 0.8353  14.5s
-[feat64] ep 240  loss 0.056  train 0.978  test OA 0.8659  mCA 0.8398  14.6s
-[feat64] ep 249  loss 0.052  train 0.978  test OA 0.8635  mCA 0.8363  14.6s
-[feat64_reg] ep   0  loss 2.521  train 0.416  test OA 0.5827  mCA 0.4781  14.6s
-[feat64_reg] ep  10  loss 0.762  train 0.772  test OA 0.7504  mCA 0.6897  14.5s
-[feat64_reg] ep  20  loss 0.584  train 0.819  test OA 0.8233  mCA 0.7771  14.6s
-[feat64_reg] ep  30  loss 0.481  train 0.849  test OA 0.8278  mCA 0.7793  14.6s
-[feat64_reg] ep  40  loss 0.421  train 0.866  test OA 0.8408  mCA 0.8108  14.6s
-[feat64_reg] ep  50  loss 0.343  train 0.887  test OA 0.8485  mCA 0.8118  14.7s
-[feat64_reg] ep  60  loss 0.305  train 0.897  test OA 0.8387  mCA 0.8049  14.6s
-[feat64_reg] ep  70  loss 0.257  train 0.914  test OA 0.8537  mCA 0.8242  14.6s
-[feat64_reg] ep  80  loss 0.229  train 0.923  test OA 0.8574  mCA 0.8230  14.6s
-[feat64_reg] ep  90  loss 0.192  train 0.934  test OA 0.8586  mCA 0.8344  14.5s
-[feat64_reg] ep 100  loss 0.185  train 0.937  test OA 0.8578  mCA 0.8234  14.6s
-[feat64_reg] ep 110  loss 0.157  train 0.945  test OA 0.8558  mCA 0.8232  14.7s
-[feat64_reg] ep 120  loss 0.152  train 0.946  test OA 0.8594  mCA 0.8379  14.6s
-[feat64_reg] ep 130  loss 0.131  train 0.954  test OA 0.8570  mCA 0.8182  14.6s
-[feat64_reg] ep 140  loss 0.129  train 0.956  test OA 0.8545  mCA 0.8325  14.7s
-[feat64_reg] ep 150  loss 0.117  train 0.960  test OA 0.8606  mCA 0.8345  14.6s
-[feat64_reg] ep 160  loss 0.112  train 0.960  test OA 0.8614  mCA 0.8365  14.6s
-[feat64_reg] ep 170  loss 0.106  train 0.962  test OA 0.8602  mCA 0.8342  14.6s
-[feat64_reg] ep 180  loss 0.099  train 0.965  test OA 0.8582  mCA 0.8307  14.5s
-[feat64_reg] ep 190  loss 0.094  train 0.966  test OA 0.8663  mCA 0.8350  14.6s
-[feat64_reg] ep 200  loss 0.089  train 0.969  test OA 0.8606  mCA 0.8345  14.5s
-[feat64_reg] ep 210  loss 0.088  train 0.969  test OA 0.8675  mCA 0.8378  14.5s
-[feat64_reg] ep 220  loss 0.087  train 0.969  test OA 0.8602  mCA 0.8305  14.6s
-[feat64_reg] ep 230  loss 0.083  train 0.970  test OA 0.8602  mCA 0.8324  14.6s
-[feat64_reg] ep 240  loss 0.085  train 0.970  test OA 0.8618  mCA 0.8372  14.6s
-[feat64_reg] ep 249  loss 0.078  train 0.974  test OA 0.8622  mCA 0.8348  14.6s
-[full] ep   0  loss 2.640  train 0.368  test OA 0.5028  mCA 0.3834  20.9s
-[full] ep  10  loss 0.743  train 0.771  test OA 0.7954  mCA 0.7472  20.9s
-[full] ep  20  loss 0.531  train 0.832  test OA 0.8347  mCA 0.7853  20.9s
-[full] ep  30  loss 0.434  train 0.860  test OA 0.8270  mCA 0.7650  20.9s
-[full] ep  40  loss 0.363  train 0.882  test OA 0.8598  mCA 0.8283  20.9s
-[full] ep  50  loss 0.293  train 0.901  test OA 0.8683  mCA 0.8151  20.9s
-[full] ep  60  loss 0.276  train 0.904  test OA 0.8606  mCA 0.8175  20.9s
-[full] ep  70  loss 0.222  train 0.924  test OA 0.8643  mCA 0.8304  20.9s
-[full] ep  80  loss 0.205  train 0.927  test OA 0.8643  mCA 0.8460  20.9s
-[full] ep  90  loss 0.172  train 0.942  test OA 0.8675  mCA 0.8460  20.9s
-[full] ep 100  loss 0.164  train 0.944  test OA 0.8732  mCA 0.8430  20.9s
-[full] ep 110  loss 0.139  train 0.951  test OA 0.8801  mCA 0.8479  20.9s
-[full] ep 120  loss 0.130  train 0.953  test OA 0.8695  mCA 0.8437  20.9s
-[full] ep 130  loss 0.114  train 0.959  test OA 0.8793  mCA 0.8449  20.9s
-[full] ep 140  loss 0.111  train 0.961  test OA 0.8760  mCA 0.8420  20.9s
-[full] ep 150  loss 0.091  train 0.967  test OA 0.8841  mCA 0.8539  20.9s
-[full] ep 160  loss 0.094  train 0.966  test OA 0.8776  mCA 0.8441  20.9s
-[full] ep 170  loss 0.088  train 0.968  test OA 0.8801  mCA 0.8507  20.9s
-[full] ep 180  loss 0.082  train 0.970  test OA 0.8813  mCA 0.8541  20.9s
-[full] ep 190  loss 0.077  train 0.972  test OA 0.8793  mCA 0.8473  20.9s
-[full] ep 200  loss 0.082  train 0.970  test OA 0.8861  mCA 0.8563  20.9s
-[full] ep 210  loss 0.070  train 0.975  test OA 0.8764  mCA 0.8499  20.9s
-[full] ep 220  loss 0.076  train 0.972  test OA 0.8768  mCA 0.8502  20.9s
-[full] ep 230  loss 0.073  train 0.972  test OA 0.8805  mCA 0.8573  20.8s
-[full] ep 240  loss 0.070  train 0.975  test OA 0.8825  mCA 0.8577  20.9s
-[full] ep 249  loss 0.071  train 0.975  test OA 0.8833  mCA 0.8602  20.9s
+[none] ep   0  loss 1.530  train 0.576  test OA 0.6710  mCA 0.5944  10.2s
+[none] ep  10  loss 0.558  train 0.820  test OA 0.7877  mCA 0.7399  7.4s
+[none] ep  20  loss 0.392  train 0.871  test OA 0.8549  mCA 0.8159  7.4s
+[none] ep  30  loss 0.316  train 0.892  test OA 0.8440  mCA 0.8001  7.5s
+[none] ep  40  loss 0.240  train 0.916  test OA 0.8549  mCA 0.8224  7.5s
+[none] ep  50  loss 0.208  train 0.927  test OA 0.8675  mCA 0.8398  7.5s
+[none] ep  60  loss 0.172  train 0.941  test OA 0.8578  mCA 0.8278  7.5s
+[none] ep  70  loss 0.156  train 0.944  test OA 0.8626  mCA 0.8304  7.5s
+[none] ep  80  loss 0.140  train 0.951  test OA 0.8639  mCA 0.8370  7.5s
+[none] ep  90  loss 0.135  train 0.950  test OA 0.8602  mCA 0.8365  7.5s
+[none] ep 100  loss 0.129  train 0.953  test OA 0.8618  mCA 0.8296  7.5s
+[none] ep 110  loss 0.122  train 0.957  test OA 0.8626  mCA 0.8320  7.5s
+[none] ep 120  loss 0.120  train 0.956  test OA 0.8635  mCA 0.8312  7.5s
+[none] ep 130  loss 0.116  train 0.960  test OA 0.8626  mCA 0.8328  7.5s
+[none] ep 140  loss 0.116  train 0.957  test OA 0.8655  mCA 0.8376  7.5s
+[none] ep 150  loss 0.111  train 0.961  test OA 0.8651  mCA 0.8344  7.5s
+[none] ep 160  loss 0.112  train 0.960  test OA 0.8647  mCA 0.8381  7.5s
+[none] ep 170  loss 0.110  train 0.962  test OA 0.8655  mCA 0.8359  7.5s
+[none] ep 180  loss 0.108  train 0.961  test OA 0.8630  mCA 0.8362  7.5s
+[none] ep 190  loss 0.109  train 0.961  test OA 0.8639  mCA 0.8356  7.5s
+[none] ep 200  loss 0.111  train 0.960  test OA 0.8651  mCA 0.8385  7.5s
+[none] ep 210  loss 0.105  train 0.960  test OA 0.8622  mCA 0.8357  7.5s
+[none] ep 220  loss 0.109  train 0.960  test OA 0.8639  mCA 0.8356  7.5s
+[none] ep 230  loss 0.104  train 0.963  test OA 0.8606  mCA 0.8315  7.5s
+[none] ep 240  loss 0.105  train 0.965  test OA 0.8586  mCA 0.8302  7.4s
+[none] ep 249  loss 0.104  train 0.962  test OA 0.8626  mCA 0.8329  7.5s
+[input3] ep   0  loss 1.629  train 0.543  test OA 0.6207  mCA 0.5559  13.9s
+[input3] ep  10  loss 0.538  train 0.825  test OA 0.7905  mCA 0.7373  13.9s
+[input3] ep  20  loss 0.355  train 0.881  test OA 0.8452  mCA 0.8060  14.0s
+[input3] ep  30  loss 0.296  train 0.900  test OA 0.8598  mCA 0.8228  13.9s
+[input3] ep  40  loss 0.221  train 0.922  test OA 0.8691  mCA 0.8408  13.9s
+[input3] ep  50  loss 0.187  train 0.934  test OA 0.8687  mCA 0.8362  13.9s
+[input3] ep  60  loss 0.157  train 0.945  test OA 0.8752  mCA 0.8512  14.0s
+[input3] ep  70  loss 0.137  train 0.951  test OA 0.8829  mCA 0.8521  13.9s
+[input3] ep  80  loss 0.124  train 0.956  test OA 0.8764  mCA 0.8494  14.0s
+[input3] ep  90  loss 0.112  train 0.960  test OA 0.8756  mCA 0.8521  13.9s
+[input3] ep 100  loss 0.106  train 0.962  test OA 0.8817  mCA 0.8544  13.9s
+[input3] ep 110  loss 0.098  train 0.964  test OA 0.8829  mCA 0.8579  14.0s
+[input3] ep 120  loss 0.100  train 0.963  test OA 0.8825  mCA 0.8585  13.9s
+[input3] ep 130  loss 0.093  train 0.968  test OA 0.8853  mCA 0.8634  13.8s
+[input3] ep 140  loss 0.091  train 0.968  test OA 0.8833  mCA 0.8584  13.9s
+[input3] ep 150  loss 0.091  train 0.967  test OA 0.8845  mCA 0.8583  13.9s
+[input3] ep 160  loss 0.091  train 0.967  test OA 0.8829  mCA 0.8580  13.9s
+[input3] ep 170  loss 0.087  train 0.969  test OA 0.8837  mCA 0.8572  13.9s
+[input3] ep 180  loss 0.087  train 0.968  test OA 0.8849  mCA 0.8604  13.9s
+[input3] ep 190  loss 0.088  train 0.970  test OA 0.8829  mCA 0.8610  13.9s
+[input3] ep 200  loss 0.085  train 0.971  test OA 0.8833  mCA 0.8562  13.8s
+[input3] ep 210  loss 0.088  train 0.969  test OA 0.8821  mCA 0.8581  13.9s
+[input3] ep 220  loss 0.091  train 0.968  test OA 0.8837  mCA 0.8582  13.9s
+[input3] ep 230  loss 0.088  train 0.969  test OA 0.8801  mCA 0.8559  13.9s
+[input3] ep 240  loss 0.084  train 0.971  test OA 0.8833  mCA 0.8599  13.9s
+[input3] ep 249  loss 0.080  train 0.972  test OA 0.8829  mCA 0.8582  13.9s
+[feat64] ep   0  loss 1.844  train 0.485  test OA 0.6102  mCA 0.5066  14.3s
+[feat64] ep  10  loss 0.635  train 0.795  test OA 0.7711  mCA 0.7048  14.3s
+[feat64] ep  20  loss 0.423  train 0.863  test OA 0.8424  mCA 0.8043  14.3s
+[feat64] ep  30  loss 0.343  train 0.883  test OA 0.8395  mCA 0.7910  14.3s
+[feat64] ep  40  loss 0.250  train 0.914  test OA 0.8513  mCA 0.8223  14.2s
+[feat64] ep  50  loss 0.204  train 0.924  test OA 0.8570  mCA 0.8258  14.2s
+[feat64] ep  60  loss 0.164  train 0.940  test OA 0.8594  mCA 0.8278  14.2s
+[feat64] ep  70  loss 0.149  train 0.947  test OA 0.8626  mCA 0.8285  14.3s
+[feat64] ep  80  loss 0.126  train 0.953  test OA 0.8647  mCA 0.8355  14.2s
+[feat64] ep  90  loss 0.110  train 0.961  test OA 0.8582  mCA 0.8355  14.3s
+[feat64] ep 100  loss 0.102  train 0.963  test OA 0.8549  mCA 0.8211  14.3s
+[feat64] ep 110  loss 0.100  train 0.966  test OA 0.8594  mCA 0.8281  14.2s
+[feat64] ep 120  loss 0.097  train 0.964  test OA 0.8558  mCA 0.8275  14.3s
+[feat64] ep 130  loss 0.090  train 0.969  test OA 0.8578  mCA 0.8253  14.3s
+[feat64] ep 140  loss 0.090  train 0.968  test OA 0.8582  mCA 0.8288  14.2s
+[feat64] ep 150  loss 0.089  train 0.967  test OA 0.8521  mCA 0.8222  14.2s
+[feat64] ep 160  loss 0.086  train 0.969  test OA 0.8533  mCA 0.8232  14.2s
+[feat64] ep 170  loss 0.086  train 0.969  test OA 0.8558  mCA 0.8225  14.3s
+[feat64] ep 180  loss 0.089  train 0.966  test OA 0.8529  mCA 0.8225  14.2s
+[feat64] ep 190  loss 0.086  train 0.966  test OA 0.8485  mCA 0.8203  14.2s
+[feat64] ep 200  loss 0.082  train 0.970  test OA 0.8517  mCA 0.8208  14.2s
+[feat64] ep 210  loss 0.083  train 0.970  test OA 0.8558  mCA 0.8236  14.2s
+[feat64] ep 220  loss 0.082  train 0.970  test OA 0.8529  mCA 0.8245  14.2s
+[feat64] ep 230  loss 0.075  train 0.973  test OA 0.8558  mCA 0.8293  14.3s
+[feat64] ep 240  loss 0.081  train 0.972  test OA 0.8590  mCA 0.8265  14.2s
+[feat64] ep 249  loss 0.080  train 0.971  test OA 0.8545  mCA 0.8245  14.3s
+[feat64_reg] ep   0  loss 2.118  train 0.454  test OA 0.4988  mCA 0.4096  14.4s
+[feat64_reg] ep  10  loss 0.757  train 0.771  test OA 0.7468  mCA 0.6955  14.2s
+[feat64_reg] ep  20  loss 0.514  train 0.840  test OA 0.8363  mCA 0.7938  14.3s
+[feat64_reg] ep  30  loss 0.433  train 0.863  test OA 0.8282  mCA 0.7813  14.3s
+[feat64_reg] ep  40  loss 0.333  train 0.889  test OA 0.8481  mCA 0.8177  14.3s
+[feat64_reg] ep  50  loss 0.273  train 0.908  test OA 0.8582  mCA 0.8308  14.2s
+[feat64_reg] ep  60  loss 0.231  train 0.921  test OA 0.8533  mCA 0.8232  14.2s
+[feat64_reg] ep  70  loss 0.205  train 0.931  test OA 0.8610  mCA 0.8313  14.3s
+[feat64_reg] ep  80  loss 0.182  train 0.936  test OA 0.8582  mCA 0.8343  14.2s
+[feat64_reg] ep  90  loss 0.166  train 0.943  test OA 0.8562  mCA 0.8291  14.3s
+[feat64_reg] ep 100  loss 0.153  train 0.947  test OA 0.8566  mCA 0.8318  14.2s
+[feat64_reg] ep 110  loss 0.142  train 0.950  test OA 0.8590  mCA 0.8309  14.2s
+[feat64_reg] ep 120  loss 0.144  train 0.950  test OA 0.8570  mCA 0.8305  14.3s
+[feat64_reg] ep 130  loss 0.132  train 0.954  test OA 0.8578  mCA 0.8348  14.2s
+[feat64_reg] ep 140  loss 0.131  train 0.953  test OA 0.8578  mCA 0.8317  14.3s
+[feat64_reg] ep 150  loss 0.134  train 0.952  test OA 0.8590  mCA 0.8318  14.3s
+[feat64_reg] ep 160  loss 0.126  train 0.954  test OA 0.8586  mCA 0.8325  14.4s
+[feat64_reg] ep 170  loss 0.126  train 0.957  test OA 0.8582  mCA 0.8321  14.3s
+[feat64_reg] ep 180  loss 0.129  train 0.955  test OA 0.8582  mCA 0.8310  14.3s
+[feat64_reg] ep 190  loss 0.129  train 0.954  test OA 0.8578  mCA 0.8300  14.2s
+[feat64_reg] ep 200  loss 0.127  train 0.955  test OA 0.8606  mCA 0.8355  14.3s
+[feat64_reg] ep 210  loss 0.127  train 0.954  test OA 0.8566  mCA 0.8301  14.2s
+[feat64_reg] ep 220  loss 0.123  train 0.959  test OA 0.8566  mCA 0.8322  14.3s
+[feat64_reg] ep 230  loss 0.121  train 0.956  test OA 0.8602  mCA 0.8315  14.3s
+[feat64_reg] ep 240  loss 0.122  train 0.958  test OA 0.8566  mCA 0.8271  14.2s
+[feat64_reg] ep 249  loss 0.117  train 0.958  test OA 0.8545  mCA 0.8270  14.3s
+[full] ep   0  loss 2.225  train 0.420  test OA 0.5831  mCA 0.4932  20.8s
+[full] ep  10  loss 0.730  train 0.779  test OA 0.7719  mCA 0.7108  20.8s
+[full] ep  20  loss 0.486  train 0.844  test OA 0.8424  mCA 0.7948  20.8s
+[full] ep  30  loss 0.398  train 0.872  test OA 0.8444  mCA 0.7923  20.8s
+[full] ep  40  loss 0.298  train 0.899  test OA 0.8574  mCA 0.8194  20.8s
+[full] ep  50  loss 0.293  train 0.902  test OA 0.8651  mCA 0.8274  20.8s
+[full] ep  60  loss 0.200  train 0.928  test OA 0.8639  mCA 0.8324  20.8s
+[full] ep  70  loss 0.182  train 0.934  test OA 0.8647  mCA 0.8300  20.8s
+[full] ep  80  loss 0.166  train 0.940  test OA 0.8707  mCA 0.8441  20.9s
+[full] ep  90  loss 0.143  train 0.950  test OA 0.8683  mCA 0.8396  20.8s
+[full] ep 100  loss 0.138  train 0.950  test OA 0.8675  mCA 0.8382  20.8s
+[full] ep 110  loss 0.125  train 0.958  test OA 0.8707  mCA 0.8383  20.9s
+[full] ep 120  loss 0.123  train 0.960  test OA 0.8667  mCA 0.8394  20.8s
+[full] ep 130  loss 0.117  train 0.959  test OA 0.8679  mCA 0.8404  20.8s
+[full] ep 140  loss 0.116  train 0.958  test OA 0.8675  mCA 0.8369  20.9s
+[full] ep 150  loss 0.111  train 0.961  test OA 0.8679  mCA 0.8415  20.8s
+[full] ep 160  loss 0.110  train 0.962  test OA 0.8707  mCA 0.8404  20.8s
+[full] ep 170  loss 0.113  train 0.961  test OA 0.8683  mCA 0.8418  20.9s
+[full] ep 180  loss 0.109  train 0.961  test OA 0.8667  mCA 0.8406  20.8s
+[full] ep 190  loss 0.104  train 0.962  test OA 0.8667  mCA 0.8387  20.8s
+[full] ep 200  loss 0.107  train 0.962  test OA 0.8667  mCA 0.8377  20.8s
+[full] ep 210  loss 0.103  train 0.963  test OA 0.8667  mCA 0.8374  20.8s
+[full] ep 220  loss 0.104  train 0.962  test OA 0.8683  mCA 0.8396  20.8s
+[full] ep 230  loss 0.106  train 0.963  test OA 0.8667  mCA 0.8354  20.9s
+[full] ep 240  loss 0.102  train 0.964  test OA 0.8675  mCA 0.8372  20.8s
+[full] ep 249  loss 0.101  train 0.966  test OA 0.8675  mCA 0.8381  20.8s
+
+variant       paper OA  ours final  ours best     mCA  s/epoch  peak MB
+none              87.1       86.26      86.75   83.29      7.5      622
+input3            87.9       88.29      88.74   85.82     13.9      942
+feat64            86.9       85.45      86.67   82.45     14.2      975
+feat64_reg        87.4       85.45      86.30   82.70     14.3      996
+full              89.2       86.75      87.28   83.81     20.8     1330
+
+max |logit diff| after shuffling points: 0.0
+OA original: 0.8675040518638574  OA shuffled: 0.8675040518638574
+
+none y-rot: [86.3, 86.2, 86.3, 86.0, 86.6, 86.3, 86.1]  SO(3): 10.7
+full y-rot: [86.8, 86.8, 87.1, 86.8, 86.8, 87.0, 86.7]  SO(3): 10.5
+
+none [86.3, 83.7, 73.6, 54.9, 30.4]
+full [86.8, 84.0, 72.6, 53.9, 30.3]

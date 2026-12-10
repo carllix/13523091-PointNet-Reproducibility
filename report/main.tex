@@ -3,7 +3,7 @@
 % ---------- Layout ----------
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage[indonesian]{babel}
+\usepackage[english]{babel}
 \usepackage{newtxtext,newtxmath}   % Times-style text and math
 \renewcommand{\ttdefault}{lmtt}  % newtx typewriter font is missing in TeX Live basic
 \usepackage[protrusion=true,expansion=true]{microtype}
@@ -23,131 +23,136 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
 
-\addto\captionsindonesian{\renewcommand{\abstractname}{Abstrak}}
-
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
-\title{\textbf{Reproduksi PointNet pada ModelNet40}\\[0.3em]
+\title{\textbf{Reproducing PointNet on ModelNet40}\\[0.3em]
 \large IF5152 Deep Learning for Computer Vision, Track 3D-1}
 \author{Carlo Angkisan \\ 13523091}
-\date{11 Desember 2026}
+\date{11 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Laporan ini mereproduksi hasil klasifikasi PointNet~\cite{qi2017pointnet} pada ModelNet40 dengan 1024 titik per objek. \textit{Paper} melaporkan \textit{overall accuracy} (OA) 89,2\% dan \textit{mean class accuracy} (mCA) 86,2\%. Saya melatih ulang model dengan PyTorch di Kaggle (Tesla T4) selama 250 \textit{epoch} dan mendapatkan OA 88,33\% serta mCA 86,02\%, atau 0,87 poin di bawah \textit{paper} untuk OA. Lima varian T-Net dari Table~5 \textit{paper} juga saya latih ulang. Urutan hasilnya sebagian besar sama dengan \textit{paper}, kecuali regularisasi ortogonal pada T-Net 64$\times$64 yang tidak memberi kenaikan. Uji tambahan menunjukkan model benar-benar invarian terhadap urutan titik, tahan terhadap rotasi sumbu Y, tetapi akurasinya jatuh ke sekitar 10\% di bawah rotasi SO(3) acak, baik dengan maupun tanpa T-Net.
+This report reproduces the PointNet~\cite{qi2017pointnet} classification result on ModelNet40 with 1024 points per object. The paper reports an overall accuracy (OA) of 89.2\% and a mean class accuracy (mCA) of 86.2\%. The model was retrained with PyTorch on Kaggle (Tesla T4) for 250 epochs. The implementation follows the paper text, and the official code is used only for details that the paper does not specify. This reproduction obtains an OA of 86.75\% and an mCA of 83.81\%, which is 2.45 points below the paper in OA. All five T-Net variants from Table~5 of the paper were also retrained. Variants without the feature T-Net come close to the paper, whereas every variant that uses the feature T-Net falls 1.5 to 2.5 points short, and the orthogonal regularization brings no improvement. Additional tests show that the model is invariant to point order and robust to Y-axis rotation, but its accuracy drops to about 10\% under random SO(3) rotation, both with and without the T-Net.
 \end{abstract}
 
-\section{Ringkasan Klaim \textit{Paper}}
+\section{Paper Claim Summary}
 \label{sec:claim}
 
-Target utama reproduksi ini adalah baris PointNet pada Table~1 \textit{paper}, yaitu OA 89,2\% dan mCA 86,2\% pada klasifikasi ModelNet40~\cite{wu2015modelnet}. \textit{Dataset} ini berisi 40 kelas dengan 9.843 objek latih dan 2.468 objek uji. Saya juga menargetkan Table~5, yang membandingkan lima konfigurasi \textit{input transform} dan \textit{feature transform} (T-Net).
+The main target of this reproduction is the PointNet row in Table~1 of the paper, namely an OA of 89.2\% and an mCA of 86.2\% on ModelNet40 classification~\cite{wu2015modelnet}. This dataset contains 40 classes with 9,843 training objects and 2,468 test objects. The reproduction also targets Table~5, which compares five configurations of the input transform and the feature transform (T-Net).
 
-Menurut \textit{paper}, setiap objek direpresentasikan sebagai 1024 titik XYZ yang diambil secara seragam dari permukaan \textit{mesh} lalu dinormalisasi ke \textit{unit sphere}. Selama pelatihan, objek diputar secara acak terhadap sumbu vertikal dan setiap titik digeser dengan \textit{Gaussian noise} ($\sigma = 0{,}02$). Model dilatih dengan Adam (\textit{learning rate} awal 0,001, momentum 0,9, \textit{batch} 32), \textit{learning rate} dibagi dua setiap 20 \textit{epoch}, dan \textit{dropout} dengan \textit{keep ratio} 0,7 dipasang pada lapisan \textit{fully connected} terakhir. \textit{Decay} \textit{batch normalization} dinaikkan bertahap dari 0,5 menjadi 0,99. T-Net 64$\times$64 diberi regularisasi $\|I - AA^\top\|_F^2$ dengan bobot 0,001. \textit{Paper} menyebut pelatihan memakan waktu 3--6 jam di satu GPU GTX1080 dengan TensorFlow, tetapi tidak menyebut jumlah \textit{epoch}.
+According to the paper, each object is represented as 1024 XYZ points sampled uniformly from the mesh surface and normalized into a unit sphere. During training, each object is randomly rotated about the vertical axis and every point is jittered with Gaussian noise ($\sigma = 0.02$). The model is trained with Adam (initial learning rate 0.001, momentum 0.9, batch size 32), the learning rate is halved every 20 epochs, and dropout with a keep ratio of 0.7 is applied to the last fully connected layer. The batch normalization decay is gradually increased from 0.5 to 0.99. The 64$\times$64 T-Net is regularized with $\|I - AA^\top\|_F^2$ at a weight of 0.001. The paper states that training takes 3--6 hours on a single GTX1080 GPU with TensorFlow, but it does not state the number of epochs.
 
-\section{Lingkungan dan Analisis Celah Implementasi}
+\section{Environment and Implementation Gap Analysis}
 \label{sec:env}
 
 \begin{table}[h]
 \centering
-\caption{Pengaturan \textit{paper} dibandingkan dengan reproduksi ini.}
+\caption{Settings of the paper, the official code, and this reproduction.}
 \label{tab:env}
-\begin{tabular}{lll}
+\small
+\begin{tabular}{llll}
 \toprule
- & \textit{Paper} & Reproduksi ini \\
+ & Paper & Official code & This reproduction \\
 \midrule
-Perangkat keras & GTX1080 & Kaggle, Tesla T4 16 GB \\
-\textit{Framework}       & TensorFlow & PyTorch 2.11.0, CUDA 13.0, Python 3.13 \\
-\textit{Input}           & 1024 titik XYZ & 1024 titik pertama dari HDF5 2048 titik \\
-\textit{Optimizer}       & Adam, lr 0,001 & Adam, lr 0,001 \\
-Jadwal lr       & $\times 0{,}5$ tiap 20 \textit{epoch} & $\times 0{,}7$ tiap 200.000 sampel, min.\ $10^{-5}$ \\
-\textit{Batch size}      & 32 & 32 \\
-\textit{Epoch}           & tidak disebutkan & 250 \\
-\textit{Jitter}          & $\sigma = 0{,}02$ & $\sigma = 0{,}01$, dipotong di $\pm 0{,}05$ \\
-\textit{Dropout}         & keep 0,7 di FC terakhir & $p = 0{,}3$ di dua lapisan FC \\
+Hardware        & GTX1080 & -- & Kaggle, Tesla T4 16 GB \\
+Framework       & TensorFlow & TensorFlow & PyTorch 2.11.0, CUDA 13.0 \\
+Input           & 1024 points from mesh & first 1024 HDF5 points & first 1024 HDF5 points \\
+LR schedule     & $\times 0.5$ every 20 epochs & $\times 0.7$ every 200,000 samples & $\times 0.5$ every 20 epochs \\
+Minimum LR      & not specified & $10^{-5}$ & $10^{-5}$ \\
+Epochs          & not specified & 250 & 250 \\
+Jitter          & $\sigma = 0.02$ & $\sigma = 0.01$, clipped at $\pm 0.05$ & $\sigma = 0.02$ \\
+Dropout         & keep 0.7 on last FC & keep 0.7 on both FC & keep 0.7 on last FC \\
+Regularization  & weight 0.001 & summed over batch & averaged over batch \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Implementasi saya mengikuti repositori resmi PointNet~\cite{pointnet_repo} setiap kali teks \textit{paper} dan kode resmi berbeda. Saya memilih kode resmi karena kode itulah yang benar-benar dijalankan penulis, dan beberapa detail seperti jumlah \textit{epoch} tidak tercantum di \textit{paper}. Ada beberapa perbedaan seperti itu, dan semuanya tercantum di Tabel~\ref{tab:env}. Jadwal \textit{learning rate} di kode resmi adalah \textit{decay} 0,7 setiap 200.000 sampel. Dengan 9.840 sampel latih per \textit{epoch}, ini sekitar setiap 20 \textit{epoch}, tetapi faktornya 0,7, bukan 0,5 seperti di \textit{paper}. Kode resmi juga memakai \textit{jitter} $\sigma = 0{,}01$ dengan batas $\pm 0{,}05$, dan \textit{dropout} dipasang setelah kedua lapisan FC (512 dan 256), bukan hanya yang terakhir. Jumlah \textit{epoch} (250) juga saya ambil dari kode resmi karena \textit{paper} tidak menyebutnya.
+This implementation gives priority to the paper text. Every setting stated in the paper is followed as written, while settings that the paper does not state are taken from the official PointNet repository~\cite{pointnet_repo}. Table~\ref{tab:env} summarizes the settings used. For several settings, the official code differs from the paper text. The official code decays the learning rate by a factor of 0.7 instead of 0.5, uses jitter with $\sigma = 0.01$ clipped at $\pm 0.05$, and applies dropout after both FC layers. For these three settings, this implementation follows the paper. The number of epochs (250) and the minimum learning rate ($10^{-5}$) are not stated in the paper, so both are taken from the official code.
 
-Beberapa detail lain perlu diterjemahkan dari TensorFlow ke PyTorch. \textit{Decay} \textit{batch normalization} TensorFlow sebesar $d$ setara dengan \texttt{momentum} $= 1 - d$ di PyTorch, sehingga momentum diturunkan dari 0,5 menjadi 0,01 dengan jadwal yang sama seperti \textit{learning rate}. Epsilon \textit{batch normalization} saya atur menjadi $10^{-3}$, mengikuti nilai \textit{default} TensorFlow (PyTorch memakai $10^{-5}$). Lapisan \textit{output} setiap T-Net diinisialisasi dengan bobot nol dan bias berupa matriks identitas, sehingga di awal pelatihan T-Net tidak mengubah \textit{input}. Regularisasi dihitung seperti \texttt{tf.nn.l2\_loss}, yaitu setengah jumlah kuadrat selisih untuk seluruh \textit{batch}. Semua varian dilatih dengan \textit{seed} 0, cuDNN dalam mode deterministik, dan urutan \textit{batch} dikunci lewat generator \texttt{DataLoader} dengan \textit{seed} yang sama. Uji permutasi, SO(3), dan \textit{point dropout} masing-masing memakai \textit{seed} 1, 2, dan 3.
+Combining the schedule from the paper with the lower bound from the official code has one consequence. After seven halvings, the learning rate becomes $10^{-3} \times 0.5^7 \approx 7.8 \times 10^{-6}$, which is already below that bound. As a result, the learning rate stays at $10^{-5}$ from epoch 140 onward, and the model weights change very little during the last 110 epochs. With the factor of 0.7 used in the official code, the bound is only reached around epoch 260.
 
-Kendala terbesar justru datang dari \textit{dataset}. Tautan HDF5 resmi di server Stanford sudah tidak aktif. Saya memakai salinan di Hugging Face~\cite{hf_mirror} dan membandingkannya dengan arsip Wayback Machine dari tautan asli. Ketujuh belas \textit{file} data identik menurut CRC32 dan SHA-256 dari 256 KB pertama (detailnya ada di \texttt{results/dataset\_verification.txt}). Menurut README repositori resmi, setiap objek di HDF5 ini berisi 2048 titik yang diambil secara seragam dari permukaan \textit{mesh} dan sudah dinormalisasi ke \textit{unit sphere}. Saya mengambil 1024 titik pertama, seperti kode resmi, bukan \textit{resampling} titik dari \textit{mesh}. Karena 2048 titik itu sudah tersebar seragam, 1024 titik pertamanya pun tetap mewakili seluruh permukaan objek. Bedanya, kumpulan titik yang dipakai selalu sama di setiap \textit{epoch}. Data ini memuat 9.840 objek latih, tiga lebih sedikit daripada jumlah di \textit{paper}. \textit{Input}-nya hanya koordinat XYZ tanpa \textit{surface normal}. Ini sama dengan pengaturan PointNet di Table~1 \textit{paper}, sehingga angka 89,2\% dapat dibandingkan secara langsung.
+The regularization of the feature T-Net also deserves attention. The paper gives the per-sample formula $\|I - AA^\top\|_F^2$ together with a weight of 0.001, but it does not explain how this value is aggregated over a batch. This implementation averages it over the batch, in the same way as the classification loss. The official code uses \texttt{tf.nn.l2\_loss}, which computes half the sum of squares of all elements in the batch. With a batch size of 32, the effective regularization weight in the official code is about 16 times larger than in this implementation. This difference was only noticed after training had finished, and its effect is discussed in Section~\ref{sec:ablation}.
 
-Saya tidak menemui masalah \textit{dependency}. Seluruh model ditulis dengan operasi PyTorch standar tanpa ekstensi CUDA yang perlu dikompilasi, sehingga \textit{notebook} langsung berjalan di \textit{image} bawaan Kaggle. Dari sisi komputasi juga tidak ada hambatan. Model lengkap memakai \textit{peak memory} GPU 1330 MB dan butuh 20,9 detik per \textit{epoch}, sehingga 250 \textit{epoch} selesai dalam sekitar 87 menit. Kelima varian dapat dilatih dalam satu sesi Kaggle.
+Several other details had to be adapted from TensorFlow to PyTorch. A batch normalization decay of $d$ in TensorFlow corresponds to \texttt{momentum} $= 1 - d$ in PyTorch. The momentum is lowered from 0.5 to a minimum of 0.01 by a factor of 0.5 every 200,000 samples, following the official code because the paper only states the initial and final values. The batch normalization epsilon is set to $10^{-3}$, matching the TensorFlow default (PyTorch uses $10^{-5}$). The output layer of each T-Net is initialized with zero weights and an identity-matrix bias, so the T-Net leaves its input unchanged at the start of training. All variants are trained with seed 0, cuDNN in deterministic mode, and the batch order fixed through a \texttt{DataLoader} generator with the same seed. The permutation, SO(3), and point dropout tests use seeds 1, 2, and 3, respectively.
 
-\section{Hasil Reproduksi}
+The largest obstacle came from the dataset. The official HDF5 link on the Stanford server is no longer active, so a copy hosted on Hugging Face~\cite{hf_mirror} was used instead. All seventeen data files are identical to the Wayback Machine archive of the original link according to CRC32 and the SHA-256 of the first 256 KB (\texttt{results/dataset\_verification.txt}). Each object in these HDF5 files contains 2048 points that were already sampled uniformly from the mesh surface and normalized into a unit sphere. Because the original meshes are not included, this implementation takes the first 1024 points, as the official code does, so the same set of points is used in every epoch. The data contains 9,840 training objects, three fewer than in the paper, and the input consists of XYZ coordinates only without surface normals, matching the PointNet setting in Table~1 of the paper.
+
+No dependency problems were encountered. The whole model is written with standard PyTorch operations and needs no compiled CUDA extensions, so the notebook runs directly on the default Kaggle image. Compute was not a constraint either. The full model uses 1330 MB of peak GPU memory and takes 20.8 seconds per epoch, so 250 epochs finish in about 87 minutes. All five variants can be trained within a single Kaggle session.
+
+\section{Replication Results}
 \label{sec:results}
 
 \begin{table}[h]
 \centering
-\caption{Akurasi klasifikasi ModelNet40 (\%), model lengkap, setelah \textit{epoch} ke-250.}
+\caption{ModelNet40 classification accuracy (\%) of the full model after epoch 250.}
 \label{tab:main}
 \begin{tabular}{lcc}
 \toprule
-Metrik & \textit{Paper} & Reproduksi \\
+Metric & Paper & Reproduction \\
 \midrule
-\textit{Overall accuracy} (OA)     & 89,2 & 88,33 \\
-\textit{Mean class accuracy} (mCA) & 86,2 & 86,02 \\
+Overall accuracy (OA)     & 89.2 & 86.75 \\
+Mean class accuracy (mCA) & 86.2 & 83.81 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-OA model lengkap berada 0,87 poin di bawah \textit{paper}, sedangkan mCA hanya selisih 0,18 poin (Tabel~\ref{tab:main}). Angka yang saya laporkan adalah akurasi di \textit{epoch} terakhir. Akurasi tertinggi selama pelatihan adalah 88,82\%, tetapi angka ini tidak saya pakai sebagai hasil utama karena memilih \textit{epoch} terbaik berarti memakai data uji untuk seleksi model.
+The OA of the full model is 2.45 points below the paper, and the mCA is 2.39 points below it (Table~\ref{tab:main}). The reported numbers are the accuracies at the last epoch. The highest accuracy during training was 87.28\%, but it is not used as the main result because choosing the best epoch means using the test set for model selection. Even this number is still almost 2 points below the paper.
 
 \begin{figure}[h]
   \centering
   \includegraphics[width=\linewidth]{training_curves.png}
-  \caption{\textit{Training loss} (kiri) dan OA uji per \textit{epoch} (kanan) untuk kelima varian T-Net.}
+  \caption{Training loss (left) and test OA per epoch (right) for the five T-Net variants.}
   \label{fig:curve}
 \end{figure}
 
-Selisih 0,87 poin ini menurut saya belum cukup untuk menyimpulkan bahwa ada yang salah dengan implementasi. Gambar~\ref{fig:curve} menunjukkan kurva semua varian sudah mendatar sekitar \textit{epoch} 150, sehingga menambah \textit{epoch} kemungkinan besar tidak akan menutup selisih ini. Setelah titik itu, OA uji model lengkap hanya naik-turun sekitar satu poin. Pada log setiap 10 \textit{epoch} antara \textit{epoch} 150 dan 249, OA bergerak antara 87,64\% dan 88,61\%. Saya hanya menjalankan satu \textit{seed} sehingga variasi antar-\textit{run} belum terukur, dan \textit{paper} juga tidak menyebut apakah 89,2\% adalah hasil \textit{epoch} terakhir, \textit{epoch} terbaik, atau rata-rata beberapa \textit{run}. Selain itu, implementasi saya berbeda dari teks \textit{paper} dalam tiga hal, yaitu jadwal \textit{learning rate}, besar \textit{jitter}, dan cara pengambilan 1024 titik (titik pertama dari HDF5, bukan \textit{resampling} dari \textit{mesh}). Ketiganya dapat ikut menggeser hasil, tetapi tanpa percobaan terpisah saya tidak dapat memastikan mana yang berpengaruh.
+This gap is larger than the fluctuation between epochs, so it is most likely real, even though training was run with a single seed. Figure~\ref{fig:curve} shows that all curves have flattened before epoch 150, which is consistent with the learning rate being held at its lower bound from epoch 140. According to the log taken every 10 epochs between epochs 150 and 249, the OA of the full model only ranges between 86.67\% and 87.07\%. Training for more epochs with the same schedule is therefore unlikely to close the 2.45-point gap. The T-Net ablation in the next section gives a clearer indication of where the gap comes from.
 
-\section{Studi Diagnostik dan Ablasi}
+\section{Diagnostic and Ablation Study}
 \label{sec:ablation}
 
-\subsection{Ablasi T-Net}
+\subsection{T-Net Ablation}
 
 \begin{table}[h]
 \centering
-\caption{Ablasi T-Net (Table~5 \textit{paper}). OA dan mCA dalam persen setelah \textit{epoch} ke-250.}
+\caption{T-Net ablation (Table~5 of the paper). OA and mCA in percent after epoch 250.}
 \label{tab:tnet}
 \begin{tabular}{lccccc}
 \toprule
-Varian & \textit{Paper} OA & OA & mCA & detik/\textit{epoch} & \textit{Peak memory} (MB) \\
+Variant & Paper OA & OA & mCA & s/epoch & Peak memory (MB) \\
 \midrule
-Tanpa T-Net            & 87,1 & 87,07 & 84,15 & 10,0 & 622 \\
-T-Net \textit{input} (3$\times$3) & 87,9 & 88,29 & 85,38 & 14,2 & 942 \\
-T-Net \textit{feature} (64$\times$64) & 86,9 & 86,35 & 83,62 & 14,5 & 975 \\
-T-Net \textit{feature} + reg.     & 87,4 & 86,22 & 83,48 & 14,6 & 996 \\
-Keduanya + reg.        & 89,2 & 88,33 & 86,02 & 20,9 & 1330 \\
+No T-Net                   & 87.1 & 86.26 & 83.29 & 7.5 & 622 \\
+Input T-Net (3$\times$3)   & 87.9 & 88.29 & 85.82 & 13.9 & 942 \\
+Feature T-Net (64$\times$64) & 86.9 & 85.45 & 82.45 & 14.2 & 975 \\
+Feature T-Net + reg.       & 87.4 & 85.45 & 82.70 & 14.3 & 996 \\
+Both + reg.                & 89.2 & 86.75 & 83.81 & 20.8 & 1330 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Varian tanpa T-Net \textit{feature} hasilnya sangat dekat dengan \textit{paper} (Tabel~\ref{tab:tnet}). Model tanpa T-Net mendapat 87,07\%, hampir sama dengan 87,1\% di \textit{paper}. T-Net \textit{input} menaikkan OA sebesar 1,22 poin, sedikit lebih besar daripada kenaikan 0,8 poin di \textit{paper}. T-Net \textit{feature} tanpa T-Net \textit{input} juga menurunkan akurasi, sama seperti di \textit{paper}.
+The results in Table~\ref{tab:tnet} fall into two groups. Variants that do not use the feature T-Net come close to the paper. The model without any T-Net reaches 86.26\%, or 0.84 points below the paper. The model with only the input T-Net reaches 88.29\%, which is 0.39 points above the paper and the best variant in this reproduction. The three variants that use the feature T-Net fall further behind, at 1.45, 1.95, and 2.45 points below the paper, respectively.
 
-Perbedaannya ada pada regularisasi. Di \textit{paper}, regularisasi menaikkan varian T-Net \textit{feature} dari 86,9\% menjadi 87,4\%, dan penulis menyebutnya perlu agar transformasi berdimensi tinggi dapat bekerja. Pada reproduksi saya, regularisasi tidak membantu. Varian tanpa regularisasi mendapat 86,35\%, sedangkan varian dengan regularisasi mendapat 86,22\%. Selisih 0,13 poin ini lebih kecil daripada fluktuasi antar-\textit{epoch}. Oleh karena itu, yang dapat saya simpulkan hanyalah bahwa efek positif regularisasi tidak muncul, bukan bahwa regularisasi merugikan. Ketiga varian yang memakai T-Net \textit{feature} juga yang paling jauh dari \textit{paper}, yaitu 0,55 sampai 1,18 poin di bawahnya, sedangkan dua varian lainnya sama atau sedikit di atas \textit{paper}. Karena itu T-Net \textit{feature} dan regularisasinya adalah kandidat terkuat sumber celah pada model lengkap. Satu dugaan yang belum saya uji adalah skala \textit{loss} regularisasi. Karena dijumlahkan untuk seluruh \textit{batch}, besarnya bergantung pada ukuran \textit{batch} dan cara implementasi menghitung rata-rata \textit{loss} klasifikasi.
+Without regularization, the feature T-Net lowers the accuracy, which matches the direction reported in the paper. The drop is 0.81 points relative to the model without a T-Net, larger than the 0.2 points in the paper. The main difference lies in the regularization. In the paper, regularization raises the accuracy of this variant from 86.9\% to 87.4\%, and the authors state that it is needed for the high-dimensional transform to work. In this reproduction, both variants reach exactly the same OA of 85.45\%, and the mCA rises by only 0.25 points. Consequently, adding the feature T-Net to a model that already uses the input T-Net lowers the OA from 88.29\% to 86.75\%, whereas in the paper the combination of both gives the best result.
 
-\subsection{Invariansi Permutasi}
+One possible cause is the scale of the regularization. As explained in Section~\ref{sec:env}, this implementation averages the regularization over the batch while the official code sums it, which makes the effective weight about 16 times smaller. If the regularization is too weak, the feature T-Net can learn transforms that are far from orthogonal, and it will then behave like the variant without regularization. This pattern is consistent with the results obtained. However, this hypothesis has not been tested, so its contribution cannot yet be confirmed, and other causes related to the feature T-Net remain possible. The learning rate held at its lower bound from epoch 140 applies equally to all five variants. If that schedule were the main cause, every variant should fall behind the paper by a similar margin. In practice, only the variants that use the feature T-Net fall far behind, while the variants without it come close to the paper.
 
-Saya mengambil 64 objek uji, mengacak urutan 1024 titiknya dengan satu permutasi yang sama, lalu membandingkan \textit{logit} model lengkap sebelum dan sesudah pengacakan. Selisih absolut maksimumnya 0,0. Hasil ini sesuai harapan karena setiap titik diproses MLP yang sama secara terpisah, lalu digabung dengan \textit{max pooling} yang tidak bergantung pada urutan. \textit{Batch normalization} dalam mode evaluasi juga hanya memakai statistik tetap. Pada seluruh data uji, dengan permutasi acak berbeda untuk setiap objek, OA tetap 88,33\%, persis sama dengan urutan asli.
+\subsection{Permutation Invariance}
 
-\subsection{Ketahanan terhadap Rotasi}
+The test uses 64 objects from the test set. The order of the 1024 points in each object is shuffled with the same permutation, and the logits of the full model before and after shuffling are compared. The maximum absolute difference is 0.0. This result is expected because each point is processed independently by the same MLP and then aggregated with max pooling, which does not depend on order. Batch normalization in evaluation mode also uses only fixed statistics. On the whole test set, with a different random permutation for every object, the OA remains 86.75\%, exactly the same as with the original order.
+
+\subsection{Rotation Robustness}
 
 \begin{table}[h]
 \centering
-\caption{OA uji (\%) di bawah rotasi sumbu Y dan rotasi SO(3) acak.}
+\caption{Test OA (\%) under Y-axis rotation and random SO(3) rotation.}
 \label{tab:rotation}
 \begin{tabular}{lcccccccc}
 \toprule
 Model & 0$^\circ$ & 30$^\circ$ & 60$^\circ$ & 90$^\circ$ & 120$^\circ$ & 150$^\circ$ & 180$^\circ$ & SO(3) \\
 \midrule
-Tanpa T-Net & 87,1 & 87,2 & 87,4 & 87,7 & 87,5 & 87,4 & 87,5 & 10,9 \\
-Dengan T-Net & 88,3 & 87,8 & 88,2 & 88,4 & 88,1 & 88,2 & 88,2 & 10,0 \\
+No T-Net   & 86.3 & 86.2 & 86.3 & 86.0 & 86.6 & 86.3 & 86.1 & 10.7 \\
+With T-Net & 86.8 & 86.8 & 87.1 & 86.8 & 86.8 & 87.0 & 86.7 & 10.5 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -156,57 +161,52 @@ Dengan T-Net & 88,3 & 87,8 & 88,2 & 88,4 & 88,1 & 88,2 & 88,2 & 10,0 \\
   \centering
   \begin{subfigure}{0.48\linewidth}
     \includegraphics[width=\linewidth]{rotation.png}
-    \caption{Rotasi}
+    \caption{Rotation}
     \label{fig:rotation}
   \end{subfigure}\hfill
   \begin{subfigure}{0.48\linewidth}
     \includegraphics[width=\linewidth]{point_dropout.png}
-    \caption{\textit{Point dropout}}
+    \caption{Point dropout}
     \label{fig:dropout}
   \end{subfigure}
-  \caption{(a) OA uji terhadap sudut rotasi sumbu Y; garis putus-putus adalah hasil rotasi SO(3) acak. (b) OA uji terhadap jumlah titik saat pengujian.}
+  \caption{(a) Test OA versus Y-axis rotation angle, with dashed lines showing the random SO(3) result. (b) Test OA versus the number of points at test time.}
   \label{fig:robust}
 \end{figure}
 
-Rotasi terhadap sumbu Y hampir tidak berpengaruh pada kedua model (Tabel~\ref{tab:rotation}, Gambar~\ref{fig:rotation}). OA model tanpa T-Net bergerak di antara 87,1\% dan 87,7\%, dan model dengan T-Net di antara 87,8\% dan 88,4\%. Namun, ketahanan ini bukan berasal dari T-Net. Kedua model dilatih dengan augmentasi rotasi acak terhadap sumbu Y sehingga semua sudut yang diuji sudah pernah dilihat saat pelatihan. Oleh karena itu, model tanpa T-Net pun sama datarnya.
+Rotation about the Y axis has almost no effect on either model (Table~\ref{tab:rotation}, Figure~\ref{fig:rotation}). The OA of the model without a T-Net ranges between 86.0\% and 86.6\%, while the model with a T-Net ranges between 86.7\% and 87.1\%. However, this robustness does not come from the T-Net. Both models were trained with random Y-axis rotation augmentation, so every tested angle had already been seen during training. This is visible in the curve of the model without a T-Net, which is just as flat.
 
-Rotasi SO(3) acak memberi gambaran yang berbeda. Akurasi kedua model jatuh ke sekitar 10\% (10,9\% tanpa T-Net dan 10,0\% dengan T-Net). Angka ini masih di atas tebakan acak untuk 40 kelas (2,5\%), tetapi model praktis tidak dapat digunakan lagi. T-Net \textit{input} tidak menolong sama sekali. Dugaan saya, T-Net hanya belajar menyejajarkan variasi yang ada di data latih. Objek di ModelNet40 sudah tegak, dan augmentasi hanya memutar terhadap sumbu Y, sehingga T-Net tidak pernah melihat objek yang terbalik atau miring. Jadi T-Net bukan mekanisme yang membuat model invarian terhadap rotasi sembarang. Untuk itu model perlu dilatih dengan augmentasi SO(3), dan percobaan ini belum saya lakukan.
+Random SO(3) rotation gives a different picture. The accuracy of both models drops to about 10\% (10.7\% without a T-Net and 10.5\% with a T-Net). This is still above random guessing for 40 classes (2.5\%), but the model is no longer usable in practice. The input T-Net does not help at all. A likely explanation is that the T-Net only learns to align the variations present in the training data. Objects in ModelNet40 are already upright, and the augmentation only rotates them about the Y axis, so the T-Net never sees objects that are upside down or tilted. In other words, the T-Net is not a mechanism that makes the model invariant to arbitrary rotations. Achieving that would require training with SO(3) augmentation, which has not been done.
 
-\subsection{\textit{Point Dropout}}
+\subsection{Point Dropout}
 
-Di sini model tidak dilatih ulang. Setiap objek uji hanya di-\textit{resample} secara acak tanpa pengembalian menjadi 512, 256, 128, dan 64 titik, lalu dievaluasi dengan model yang sama (Tabel~\ref{tab:dropout}, Gambar~\ref{fig:dropout}). \textit{Paper} melaporkan penurunan 3,8\% saat 50\% titik hilang dengan \textit{sampling} acak, memakai arsitektur dasar tanpa T-Net. Pada model tanpa T-Net saya, membuang setengah titik menurunkan OA sebesar 3,9 poin (dari 87,1\% menjadi 83,2\%), hampir sama dengan \textit{paper}. Model lengkap turun 2,5 poin, dari 88,3\% menjadi 85,8\%. Setelah itu penurunannya makin tajam hingga 76,0\% di 256 titik dan 59,0\% di 128 titik.
+In this test the model is not retrained. Each test object is randomly resampled without replacement to 512, 256, 128, and 64 points and then evaluated with the same model (Table~\ref{tab:dropout}, Figure~\ref{fig:dropout}). The paper reports a drop of 3.8\% when 50\% of the points are missing under random sampling, using the vanilla architecture without a T-Net. For the model without a T-Net in this reproduction, removing half of the points lowers the OA by 2.6 points (from 86.3\% to 83.7\%), slightly less than in the paper. The full model drops by 2.8 points, from 86.8\% to 84.0\%. Beyond that the drop becomes steeper, and at 128 points the OA of both models is only about 54\%.
 
 \begin{table}[h]
 \centering
-\caption{OA uji (\%) ketika titik dikurangi secara acak saat pengujian. Kedua model dilatih dengan 1024 titik.}
+\caption{Test OA (\%) when points are randomly removed at test time. Both models were trained with 1024 points.}
 \label{tab:dropout}
 \begin{tabular}{lccccc}
 \toprule
 Model & 1024 & 512 & 256 & 128 & 64 \\
 \midrule
-Tanpa T-Net  & 87,1 & 83,2 & 72,4 & 53,6 & 31,0 \\
-Dengan T-Net & 88,3 & 85,8 & 76,0 & 59,0 & 34,2 \\
+No T-Net   & 86.3 & 83.7 & 73.6 & 54.9 & 30.4 \\
+With T-Net & 86.8 & 84.0 & 72.6 & 53.9 & 30.3 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Model dengan T-Net konsisten lebih tahan, dan jaraknya melebar seiring berkurangnya titik, dari 1,2 poin di 1024 titik menjadi 5,4 poin di 128 titik. Meski begitu, kedua model sama-sama tidak dirancang untuk \textit{input} yang sangat jarang. \textit{Max pooling} hanya mengambil nilai maksimum per fitur, dan ketika banyak titik hilang, titik yang memberi nilai maksimum itu ikut hilang. Gambar~\ref{fig:samples} memperlihatkan seberapa banyak bentuk objek yang tersisa pada tiap jumlah titik.
+The T-Net does not make the model more robust to missing points. At 512 points the full model is still slightly ahead, but from 256 points onward the model without a T-Net is slightly better. The difference is at most 1 point, so with a single seed the two models can be considered equivalent. Neither model is designed for very sparse input. Max pooling only keeps the maximum value of each feature, and when many points are missing, the points that produced those maxima are lost as well.
 
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=\linewidth]{dropout_samples.png}
-  \caption{Satu objek uji pada 1024, 256, 128, dan 64 titik.}
-  \label{fig:samples}
-\end{figure}
-
-\section{Audit Penggunaan AI \textit{Coding Tool}}
+\section{AI Coding Tool Audit}
 \label{sec:ai}
 
-\todo{Tool AI yang dipakai, dua atau tiga pekerjaan yang dipercepat, dan minimal satu bug atau kesalahan dari AI beserta cara menemukan dan memperbaikinya.}
+Claude Code was used for code development and debugging. It accelerated two tasks in particular. The first was writing the notebook, including the PyTorch implementation of PointNet and the T-Net and the translation of TensorFlow details such as the batch normalization decay and epsilon. The second was obtaining the dataset. The HDF5 link used by the official code is no longer active, and downloading the archive from the Wayback Machine is very slow. Claude Code found the copy on Hugging Face and wrote \texttt{src/verify\_dataset.py}, which compares the two sources by fetching only the required parts of each file through HTTP range requests, without downloading the full archives.
 
-\section{Kesimpulan}
+Initially, Claude Code filled in settings that are not stated in the paper based on its own interpretation, without a clear source. This was later replaced by the rule described in Section~\ref{sec:env}. The paper text takes priority, and settings that it does not state are taken from the official code. Even so, one detail was still missed, namely how the feature T-Net regularization is aggregated over the batch. Claude Code averaged it without checking the official code, even though the paper does not specify this setting. The mistake raised no error of any kind. It only became visible when the ablation showed that regularization had no effect, after which the loss function was compared with \texttt{get\_loss} in the official code. The per-sample formula already matches Equation~(2) of the paper, and the difference lies only in the aggregation over the batch. Due to time constraints, the two affected variants have not been retrained. This difference is recorded as a limitation and is the first item of future work. The lesson from this case is that AI output should be checked against the paper and the official code before a long training run is started, not after the results are in.
 
-Hasil utama PointNet pada ModelNet40 berhasil direproduksi dengan selisih kecil. OA yang saya dapat 88,33\% dibandingkan dengan 89,2\% di \textit{paper}, dan mCA 86,02\% dibandingkan dengan 86,2\%. Selisih OA ini masih dalam rentang fluktuasi antar-\textit{epoch}, tetapi karena hanya ada satu \textit{seed}, saya belum dapat memastikan apakah celahnya nyata. Ablasi T-Net mengikuti pola \textit{paper}, kecuali regularisasi ortogonal yang tidak memberi kenaikan. Uji ketahanan menunjukkan invariansi permutasi yang sempurna dan ketahanan terhadap rotasi sumbu Y yang berasal dari augmentasi. Di bawah rotasi SO(3) acak, akurasi jatuh ke sekitar 10\% dengan atau tanpa T-Net. Langkah lanjutan yang paling berguna adalah menjalankan beberapa \textit{seed}, menguji jadwal \textit{learning rate} dan \textit{jitter} sesuai teks \textit{paper}, dan melatih ulang dengan augmentasi SO(3).
+\section{Conclusion}
+
+The main PointNet result on ModelNet40 has not been fully reproduced. The obtained OA is 86.75\% compared with 89.2\% in the paper, and the mCA is 83.81\% compared with 86.2\%. The T-Net ablation points to a possible source of this gap. Variants without the feature T-Net come close to the paper, and the input T-Net alone even reaches 88.29\%. In contrast, every variant with the feature T-Net falls 1.5 to 2.5 points short, and the orthogonal regularization brings no improvement. One possible cause is that the regularization is averaged over the batch, which makes its weight about 16 times weaker than in the official code, but this hypothesis has not been tested. The robustness tests show perfect permutation invariance and robustness to Y-axis rotation that comes from the augmentation. Under random SO(3) rotation, the accuracy drops to about 10\% with or without the T-Net, and the T-Net also does not help when points are removed. The most useful next steps are to retrain the two feature T-Net variants with the regularization summed over the batch, to run multiple seeds, to try the learning rate schedule from the official code, and to retrain the model with SO(3) augmentation.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
